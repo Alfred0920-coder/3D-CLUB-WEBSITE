@@ -1,0 +1,288 @@
+/* ==========================================================================
+   3D Club NIT Rourkela — Foundation Tokens, Typography, Material & Utilities
+   Owner: Puneeth
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Default Theme: Teal */
+  --bg: #0A1A1F;
+  --bg2: #0B1D22;
+  --panel: #13232A;
+  --ink: #FFFFFF;
+  --soft: #B4BFBD;
+  --muted: #8E9A99;
+  --mute: var(--muted);
+  --line: rgba(255, 255, 255, 0.16);
+  --hr: rgba(255, 255, 255, 0.16);
+  --acc: #7FE3C4;
+
+  /* Theme-derived surfaces & stage lighting */
+  --nav-bg: rgba(10, 26, 31, 0.82);
+  --nav-mobile: rgba(10, 26, 31, 0.96);
+  --shadow-deep: #04121A;
+  --light-hi: #C6CECC;
+  --light-mid: #9CA8A6;
+  --cta-shadow: #2C4249;
+
+  /* Domain Accents (constant across themes) */
+  --mint: #7FE3C4;
+  --blue: #6FA8FF;
+  --amber: #F2B880;
+
+  /* Layout */
+  --nav-h: 72px;
+  --wrap-max: 1320px;
+  --gutter: max(4vw, 20px);
+}
+
+[data-theme="indigo"] {
+  --bg: #0B0E1E;
+  --bg2: #0E1226;
+  --panel: #161B33;
+  --ink: #FFFFFF;
+  --soft: #B6BCD4;
+  --muted: #8A92B2;
+  --line: rgba(255, 255, 255, 0.16);
+  --hr: rgba(255, 255, 255, 0.16);
+  --acc: #6FA8FF;
+
+  --nav-bg: rgba(11, 14, 30, 0.82);
+  --nav-mobile: rgba(11, 14, 30, 0.96);
+  --shadow-deep: #050712;
+  --light-hi: #C5CAE0;
+  --light-mid: #959DBB;
+  --cta-shadow: #27325C;
+}
+
+[data-theme="ember"] {
+  --bg: #170E0C;
+  --bg2: #1C120F;
+  --panel: #271915;
+  --ink: #FFFFFF;
+  --soft: #CCB8B0;
+  --muted: #9E8880;
+  --line: rgba(255, 255, 255, 0.16);
+  --hr: rgba(255, 255, 255, 0.16);
+  --acc: #F2B880;
+
+  --nav-bg: rgba(23, 14, 12, 0.82);
+  --nav-mobile: rgba(23, 14, 12, 0.96);
+  --shadow-deep: #0D0705;
+  --light-hi: #D8C7C0;
+  --light-mid: #AA948B;
+  --cta-shadow: #4D3028;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+  background: var(--bg);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* Shared Layout & Typography Utilities */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.lbl {
+  font: 500 13px/1.4 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.poster-type {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+/* Tactile Grainy Stage Light Material */
+.light {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  filter: contrast(1.35);
+  background:
+    radial-gradient(ellipse 36% 18% at 28% 20%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 70% 52% at 70% 38%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 44%, transparent 76%),
+    radial-gradient(ellipse 56% 36% at 36% 104%, var(--shadow-deep) 0%, transparent 76%),
+    radial-gradient(ellipse 46% 40% at 0% 4%, var(--shadow-deep) 0%, transparent 72%),
+    var(--bg2);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Chamfered CTA Button */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  filter: drop-shadow(4px 4px 0 var(--cta-shadow));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.25s ease;
+}
+
+.cta:hover {
+  transform: translate(-1px, -1px);
+  filter: drop-shadow(5px 5px 0 var(--cta-shadow));
+}
+
+.cta:active {
+  transform: translate(1px, 1px);
+}
+
+/* Scroll Reveal Utilities */
+.js .rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.85s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+.mk {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mk > span {
+  display: block;
+}
+
+.js .mk > span {
+  transform: translateY(105%) rotate(3.5deg);
+  transform-origin: 0 100%;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js .mk.in > span {
+  transform: none;
+}
+
+/* Placeholder Sections (Teammates replace these on their branches) */
+.section-stub {
+  position: relative;
+  min-height: 56vh;
+  padding: clamp(72px, 10vw, 120px) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+
+.section-stub--over-hero {
+  z-index: 2;
+  background: var(--bg);
+}
+
+.section-stub .stub-title {
+  margin: 14px 0 10px;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.section-stub .stub-note {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .rv,
+  .js .mk > span {
+    opacity: 1;
+    transform: none;
+  }
+}
