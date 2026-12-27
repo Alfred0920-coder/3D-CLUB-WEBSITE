@@ -26,12 +26,12 @@ const TEAM = [
 ];
 // =======================================================
 
-const DC = ['#ffffff', '#7FE3C4', '#6FA8FF', '#F2B880'];
+const DC = ['#F4F5F7', '#D98A4E', '#A1A6B0', '#F4F5F7'];
 const LIGHT = [
-  'radial-gradient(ellipse 85% 60% at 70% 28%,#C6CECC 0%,#8E9A99 45%,transparent 78%)',
-  'radial-gradient(ellipse 85% 60% at 70% 28%,#CFE9E0 0%,#7FA99C 45%,transparent 78%)',
-  'radial-gradient(ellipse 85% 60% at 30% 28%,#C9D6EC 0%,#7E93B5 45%,transparent 78%)',
-  'radial-gradient(ellipse 85% 60% at 65% 30%,#EAD9C4 0%,#AE9A86 45%,transparent 78%)'
+  'radial-gradient(ellipse 85% 60% at 70% 28%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 45%,transparent 78%)',
+  'radial-gradient(ellipse 85% 60% at 70% 28%,rgba(217,138,78,.14) 0%,rgba(217,138,78,.04) 45%,transparent 78%)',
+  'radial-gradient(ellipse 85% 60% at 30% 28%,rgba(255,255,255,.1) 0%,rgba(255,255,255,.03) 45%,transparent 78%)',
+  'radial-gradient(ellipse 85% 60% at 65% 30%,rgba(217,138,78,.12) 0%,rgba(217,138,78,.03) 45%,transparent 78%)'
 ];
 const GRAIN = '<svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg>';
 

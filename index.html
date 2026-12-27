@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/threeds.css">
   <!-- Teammates: link your section stylesheets below -->
   <!-- <link rel="stylesheet" href="css/about.css"> -->
-  <!-- <link rel="stylesheet" href="css/events.css"> -->
+  <link rel="stylesheet" href="css/events.css">
   <link rel="stylesheet" href="css/team.css">
   <!-- <link rel="stylesheet" href="css/join.css"> -->
   <link rel="stylesheet" href="css/footer.css">
@@ -87,7 +87,6 @@
         <div class="wrap">
           <span>Data · Design · Development</span>
           <span class="hero-hint" id="hero-hint">every point here is a data point. move through it.</span>
-          <a class="cue" href="#about">Scroll <i aria-hidden="true"></i></a>
         </div>
       </div>
     </header>
@@ -128,7 +127,6 @@
                 <span class="tds-bar"><i></i></span>
               </div>
             </div>
-            <div class="tds-kicker">Click anywhere to shatter</div>
           </div>
 
           <div class="tds-bottom">
@@ -143,12 +141,38 @@
       </div>
     </section>
 
-    <!-- 4. Events (Owner: Alfred — replace stub on feat/about-events-join) -->
-    <section class="section-stub" id="events">
-      <div class="wrap">
-        <div class="lbl">02 / Events</div>
-        <h2 class="stub-title">Flagship Events</h2>
-        <p class="stub-note">Placeholder section for Alfred (Events: Codezone, Data Heist, Mentorship with scroll-driven SVG posters).</p>
+    <!-- 4. Events -->
+    <section class="events" id="events" aria-label="Flagship Events">
+      <div class="ev-stage">
+        <div class="ev-glows" aria-hidden="true">
+          <div class="ev-glow ev-glow--dev"><svg class="grain"><rect width="100%" height="100%" filter="url(#g)" /></svg></div>
+          <div class="ev-glow ev-glow--data"><svg class="grain"><rect width="100%" height="100%" filter="url(#g)" /></svg></div>
+          <div class="ev-glow ev-glow--design"><svg class="grain"><rect width="100%" height="100%" filter="url(#g)" /></svg></div>
+        </div>
+
+        <div class="ev-inner wrap">
+          <div class="ev-left">
+            <div class="ev-meta-top">
+              <span class="lbl ev-num" id="ev-num">E/01</span>
+              <span class="lbl ev-date-venue" id="ev-meta"></span>
+            </div>
+            <div class="ev-title-wrap">
+              <h2 class="ev-title" id="ev-title">NOVAGRID</h2>
+            </div>
+            <p class="ev-desc" id="ev-desc"></p>
+            <div class="ev-tags" id="ev-tags"></div>
+            <a class="cta" id="ev-cta" href="#join">Take part -></a>
+          </div>
+
+          <div class="ev-right">
+            <div class="ev-poster-box" id="ev-poster-box">
+              <div class="ev-poster-slot" id="ev-poster-back" aria-hidden="true" style="display:none"></div>
+              <div class="ev-poster-slot" id="ev-poster-front"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ev-rail wrap" id="ev-rail"></div>
       </div>
     </section>
 

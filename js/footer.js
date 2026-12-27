@@ -18,7 +18,7 @@ const FOOTER = {
 };
 // =======================================================
 
-const DC = ['#ffffff', '#7FE3C4', '#6FA8FF', '#F2B880'];
+const DC = ['#F4F5F7', '#D98A4E', '#A1A6B0', '#6E7480'];
 const $ = (id) => document.getElementById(id);
 
 let lenis = null, reduce = false, fine = false;

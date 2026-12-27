@@ -7,12 +7,14 @@ import { cl, sampleTxt, burst } from './shared.js';
 
 const SPRING = 0.055;
 const DAMPING = 0.8;
-const COLORS = {
-  mint: '#7FE3C4',
-  blue: '#6FA8FF',
-  amber: '#F2B880',
-  white: '#FFFFFF'
-};
+
+function getAccentColor() {
+  return getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#D98A4E';
+}
+
+function getInkColor() {
+  return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#F4F5F7';
+}
 
 let sectionEl = null;
 let stageEl = null;
@@ -52,12 +54,8 @@ function buildDots() {
 
   const sampled = sampleTxt('3D', W, H, gap, H * 0.62, H * 0.48);
   dots = sampled.map((pt, idx) => {
-    // Deterministic-ish hash for stable color distribution (~6% each accent)
     const h = ((idx * 2654435761) >>> 0) % 100;
-    let colorKey = 'white';
-    if (h < 6) colorKey = 'mint';
-    else if (h < 12) colorKey = 'blue';
-    else if (h < 18) colorKey = 'amber';
+    const colorKey = h < 12 ? 'acc' : 'white';
 
     return {
       tx: pt.x,
@@ -86,7 +84,6 @@ function draw() {
   const ox2 = dotR * 1.3;
   const oy2 = dotR * 1.7;
 
-  // Extruded dark depth copies behind the main dots
   ctx.globalAlpha = fade * 0.42;
   ctx.fillStyle = '#000000';
   ctx.beginPath();
@@ -106,12 +103,14 @@ function draw() {
   }
   ctx.fill();
 
-  // Batched colored dot passes
-  const groups = ['white', 'mint', 'blue', 'amber'];
+  const ink = getInkColor();
+  const acc = getAccentColor();
+  const palette = { white: ink, acc };
+  const groups = ['white', 'acc'];
   ctx.globalAlpha = fade;
   for (let g = 0; g < groups.length; g++) {
     const key = groups[g];
-    ctx.fillStyle = COLORS[key];
+    ctx.fillStyle = palette[key];
     ctx.beginPath();
     for (let i = 0; i < dots.length; i++) {
       const d = dots[i];
