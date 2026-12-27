@@ -145,3 +145,112 @@ export function burst(points, x, y, radius, force) {
     }
   }
 }
+
+/**
+ * Split an element into triangular clip-path shard clones for scatter/assemble effects.
+ * At progress >= 1, displays the single unclipped copy so there are no seams.
+ * @param {HTMLElement} el
+ * @param {number} [cols=3]
+ * @param {number} [rows=2]
+ * @param {{ spread?: number, rot?: number }} [opts]
+ * @returns {{ setProgress: (p: number, fadeOut?: boolean) => void, destroy: () => void }}
+ */
+export function shardify(el, cols = 3, rows = 2, opts = {}) {
+  const noop = { setProgress() {}, destroy() {} };
+  if (!el) return noop;
+
+  const spread = opts.spread ?? 95;
+  const maxRot = opts.rot ?? 24;
+  const originalHTML = el.innerHTML;
+  const labelText = el.getAttribute('aria-label') || el.textContent.trim();
+  if (labelText && !el.getAttribute('aria-label')) {
+    el.setAttribute('aria-label', labelText);
+  }
+
+  const cs = window.getComputedStyle(el);
+  if (cs.position === 'static') {
+    el.style.position = 'relative';
+  }
+
+  const base = document.createElement('span');
+  base.className = 'shard-base';
+  base.style.display = 'block';
+  base.innerHTML = originalHTML;
+
+  const layer = document.createElement('span');
+  layer.className = 'shard-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText =
+    'position:absolute;inset:0;pointer-events:none;display:block;visibility:hidden;';
+
+  const shards = [];
+  let idx = 0;
+  for (let r = 0; r < rows; r++) {
+    const y0 = ((r / rows) * 100).toFixed(3);
+    const y1 = (((r + 1) / rows) * 100).toFixed(3);
+    for (let c = 0; c < cols; c++) {
+      const x0 = ((c / cols) * 100).toFixed(3);
+      const x1 = (((c + 1) / cols) * 100).toFixed(3);
+      const polys = [
+        `polygon(${x0}% ${y0}%, ${x1}% ${y0}%, ${x0}% ${y1}%)`,
+        `polygon(${x1}% ${y0}%, ${x1}% ${y1}%, ${x0}% ${y1}%)`
+      ];
+
+      for (let t = 0; t < 2; t++) {
+        const clone = document.createElement('span');
+        clone.className = 'shard-piece';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.innerHTML = originalHTML;
+        clone.style.cssText =
+          `position:absolute;inset:0;display:block;clip-path:${polys[t]};will-change:transform,opacity;transform-origin:center center;`;
+
+        const s1 = Math.sin((idx + 1) * 12.9898) * 43758.5453;
+        const s2 = Math.sin((idx + 1) * 78.233) * 43758.5453;
+        const rx = (s1 - Math.floor(s1)) * 2 - 1;
+        const ry = (s2 - Math.floor(s2)) * 2 - 1;
+        const rr = (((idx * 7) % 11) / 5.5 - 1) * maxRot;
+
+        const cx = (c + 0.5) / cols - 0.5;
+        const cy = (r + 0.5) / rows - 0.5;
+        const dx = (cx * 1.4 + rx * 0.65) * spread;
+        const dy = (cy * 1.4 + ry * 0.65) * spread;
+
+        layer.appendChild(clone);
+        shards.push({ el: clone, dx, dy, rot: rr });
+        idx++;
+      }
+    }
+  }
+
+  el.innerHTML = '';
+  el.appendChild(base);
+  el.appendChild(layer);
+
+  function setProgress(p, fadeOut = false) {
+    const clamped = cl(p, 0, 1);
+    if (clamped >= 0.995) {
+      base.style.opacity = '1';
+      layer.style.visibility = 'hidden';
+      return;
+    }
+
+    base.style.opacity = '0';
+    layer.style.visibility = 'visible';
+    const inv = 1 - ease3(clamped);
+
+    for (let i = 0; i < shards.length; i++) {
+      const s = shards[i];
+      const tx = s.dx * inv;
+      const ty = s.dy * inv;
+      const rot = s.rot * inv;
+      s.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+      s.el.style.opacity = fadeOut ? String(cl(clamped * 1.25, 0, 1)) : '1';
+    }
+  }
+
+  function destroy() {
+    el.innerHTML = originalHTML;
+  }
+
+  return { setProgress, destroy };
+}

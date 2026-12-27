@@ -1,20 +1,14 @@
-/* ==========================================================================
-   Navigation & Theme Switcher
-   Owner: Puneeth
-   ========================================================================== */
-
 #bar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   transform-origin: 0 50%;
   transform: scaleX(0);
   background: var(--acc);
   z-index: 60;
   pointer-events: none;
-  transition: background-color 0.35s ease;
 }
 
 .site-nav {
@@ -24,13 +18,11 @@
   right: 0;
   z-index: 50;
   border-bottom: 1px solid transparent;
-  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .site-nav.solid {
   background: var(--nav-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-color: var(--line);
 }
 
@@ -38,59 +30,58 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 1rem;
   min-height: var(--nav-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 0.95rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
   background: var(--ink);
   color: var(--bg);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 0.95rem;
   letter-spacing: -0.06em;
-  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 .brand-sub {
   font-weight: 400;
   color: var(--soft);
-  font-size: 14px;
+  font-size: 0.85rem;
 }
 
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.65rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .nav-links a {
-  padding: 9px 13px;
-  font-size: 14px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--soft);
-  border-radius: 8px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
 
@@ -100,39 +91,40 @@
 }
 
 .nav-links a.on {
-  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--line);
+  background: var(--panel);
 }
 
 .nav-links .cta {
-  margin-left: 8px;
-  min-height: 42px;
-  padding: 0 20px;
-  font-size: 14px;
+  margin-left: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0 1.1rem;
+  font-size: 0.85rem;
   color: var(--bg);
   background: var(--ink);
+  border-color: var(--ink);
 }
 
 .nav-links .cta:hover,
 .nav-links .cta.on {
   color: var(--bg);
-  background: var(--ink);
+  background: var(--acc);
+  border-color: var(--acc);
 }
 
-/* Theme Switcher Button */
 .theme-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 12px;
+  gap: 0.5rem;
+  height: 2.4rem;
+  padding: 0 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
   background: var(--panel);
   color: var(--ink);
-  font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem/1 'JetBrains Mono', ui-monospace, monospace;
   letter-spacing: 0.04em;
   cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.35s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease;
   white-space: nowrap;
 }
 
@@ -140,34 +132,26 @@
   border-color: var(--acc);
 }
 
-.theme-btn:active {
-  transform: scale(0.97);
-}
-
 .theme-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
   background: var(--acc);
   flex-shrink: 0;
-  transition: background-color 0.35s ease;
 }
 
-/* Hamburger */
 .menu-btn {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
-  border-radius: 10px;
   place-items: center;
   flex-shrink: 0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 54rem) {
   .menu-btn {
     display: grid;
   }
@@ -179,16 +163,14 @@
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
-    padding: 14px var(--gutter) 24px;
+    gap: 0.25rem;
+    padding: 1rem var(--gutter) 1.5rem;
     background: var(--nav-mobile);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
     transform: translateY(-120%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+    transition: transform 0.3s ease, opacity 0.2s ease;
   }
 
   .nav-links.open {
@@ -198,23 +180,18 @@
   }
 
   .nav-links a {
-    padding: 13px 10px;
-    font-size: 17px;
+    padding: 0.8rem 0.6rem;
+    font-size: 1rem;
   }
 
   .nav-links .cta {
-    margin: 10px 0 0;
-    min-height: 48px;
-    font-size: 15px;
+    margin: 0.6rem 0 0;
+    min-height: 2.8rem;
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 30rem) {
   .brand-sub {
     display: none;
-  }
-
-  .theme-btn {
-    padding: 0 10px;
   }
 }

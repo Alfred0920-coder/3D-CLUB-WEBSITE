@@ -5,24 +5,25 @@
 
 import { cl, ease3, prog, sampleTxt, burst } from './shared.js';
 
+function getAccentColor() {
+  return getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#D98A4E';
+}
+
 const DOMAINS = [
   {
     word: 'Data',
-    color: '#7FE3C4',
     caption:
       'Find the pattern inside the numbers, from cleaning messy tables to training models that predict something useful.',
     chips: ['Data Science', 'Machine Learning', 'AI']
   },
   {
     word: 'Design',
-    color: '#6FA8FF',
     caption:
       'Make it clear before you make it pretty: research, wireframes, typography, colour and prototypes people can actually use.',
     chips: ['UI / UX', 'Wireframes', 'Prototypes']
   },
   {
     word: 'Development',
-    color: '#F2B880',
     caption:
       'Turn the idea into something that runs, with modern web engineering and real products built one step at a time.',
     chips: ['Web', 'Systems', 'Real Projects']
@@ -137,11 +138,9 @@ function draw() {
   ctx.clearRect(0, 0, W, H);
   if (dots.length === 0) return;
 
-  const nearest = Math.round(statePos);
-  const accentColor = DOMAINS[nearest].color;
+  const accentColor = getAccentColor();
 
-  // White dots
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#F4F5F7';
   ctx.beginPath();
   for (let i = 0; i < dots.length; i++) {
     const d = dots[i];
@@ -151,7 +150,6 @@ function draw() {
   }
   ctx.fill();
 
-  // Domain-colored accent dots
   ctx.fillStyle = accentColor;
   ctx.beginPath();
   for (let i = 0; i < dots.length; i++) {
