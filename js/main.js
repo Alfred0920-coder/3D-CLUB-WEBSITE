@@ -14,19 +14,19 @@ import * as threeds from './threeds.js';
 // Teammates: import your section modules below and add them to `sections`:
 // import * as about from './about.js';
 // import * as events from './events.js';
-// import * as team from './team.js';
+import * as team from './team.js';
 // import * as join from './join.js';
-// import * as footer from './footer.js';
+import * as footer from './footer.js';
 
 const sections = [
   nav,
   hero,
-  threeds
+  threeds,
   // about,
   // events,
-  // team,
+  team,
   // join,
-  // footer
+  footer
 ];
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
